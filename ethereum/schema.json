@@ -1,6 +1,9 @@
 {
     "$schema": "http://json-schema.org/draft-04/schema#",
     "properties": {
+        "chainId": {
+            "type": "integer"
+        },
         "contracts": {
             "items": {
                 "properties": {
@@ -55,7 +58,8 @@
     },
     "required": [
         "contracts",
-        "name"
+        "name",
+        "chainId"
     ],
     "type": "object"
 }
