@@ -17,6 +17,16 @@
             }
         },
         {
+            "address": "0x6e42262978de5233c8d5b05b128c121fba110da4",
+            "contractName": "RaribleContract",
+            "selectors": {
+                "0x27050d1f": {
+                    "method": "createToken",
+                    "plugin": "Rarible"
+                }
+            }
+        },
+        {
             "address": "0xf6793da657495ffeff9ee6350824910abc21356c",
             "contractName": "RaribleContract",
             "selectors": {
