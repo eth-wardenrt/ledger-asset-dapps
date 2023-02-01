@@ -1,0 +1,272 @@
+{
+    "$defs": {
+        "argumentValue": {
+            "additionalProperties": false,
+            "properties": {
+                "constant": {
+                    "description": "A constant value, independant of the contract data to parse. Can be used to handle implicit tokens definitions.",
+                    "type": "string"
+                },
+                "oneOf": [
+                    {
+                        "required": [
+                            "path"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "constant"
+                        ]
+                    }
+                ],
+                "path": {
+                    "additionalProperties": false,
+                    "anyOf": [
+                        {
+                            "required": [
+                                "default"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "binary"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "transaction"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "default",
+                                "transaction"
+                            ]
+                        }
+                    ],
+                    "description": "Defines the paths to use to extract the argument's value, either in the contract data or in the transaction data.",
+                    "properties": {
+                        "binary": {
+                            "type": "string"
+                        },
+                        "default": {
+                            "type": "string"
+                        },
+                        "transaction": {
+                            "type": "string"
+                        }
+                    },
+                    "type": "object"
+                }
+            },
+            "type": "object"
+        }
+    },
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "additionalProperties": false,
+    "description": "Description of a DApp and all the contracts linked to it.",
+    "properties": {
+        "blockchainName": {
+            "enum": [
+                "polygon"
+            ]
+        },
+        "chainId": {
+            "enum": [
+                137
+            ]
+        },
+        "contracts": {
+            "additionalProperties": false,
+            "description": "The different contracts linked to the over-arching DApp.",
+            "items": {
+                "properties": {
+                    "address": {
+                        "pattern": "^0x[a-fA-F0-9]{40}$",
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "parsers": {
+                        "description": "Description of contract's functions along with the arguments we want to parse and validate.",
+                        "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                                "arguments": {
+                                    "description": "Arguments that we want to display on the device for user validation.",
+                                    "items": {
+                                        "properties": {
+                                            "format": {
+                                                "description": "The format (different from the type) describes how the parsed argument should be displayed on the device.",
+                                                "enum": [
+                                                    "amount",
+                                                    "ascii",
+                                                    "boolean",
+                                                    "eip55",
+                                                    "percentage",
+                                                    "raw"
+                                                ]
+                                            },
+                                            "name": {
+                                                "description": "Internal name of the argument, can be different from the name in the ABI.",
+                                                "type": "string"
+                                            },
+                                            "value": {
+                                                "additionalProperties": false,
+                                                "description": "Contains the paths to read in the data. The exact schema of this object depends on the content of `value.type`",
+                                                "oneOf": [
+                                                    {
+                                                        "name": "AmountValue",
+                                                        "required": [
+                                                            "quantity",
+                                                            "token"
+                                                        ]
+                                                    },
+                                                    {
+                                                        "name": "AddressValue",
+                                                        "required": [
+                                                            "address"
+                                                        ]
+                                                    },
+                                                    {
+                                                        "name": "NumberValue",
+                                                        "required": [
+                                                            "uint256"
+                                                        ]
+                                                    },
+                                                    {
+                                                        "name": "BooleanValue",
+                                                        "required": [
+                                                            "boolean"
+                                                        ]
+                                                    }
+                                                ],
+                                                "properties": {
+                                                    "address": {
+                                                        "$ref": "#/$defs/argumentValue"
+                                                    },
+                                                    "boolean": {
+                                                        "$ref": "#/$defs/argumentValue"
+                                                    },
+                                                    "quantity": {
+                                                        "$ref": "#/$defs/argumentValue"
+                                                    },
+                                                    "token": {
+                                                        "$ref": "#/$defs/argumentValue"
+                                                    },
+                                                    "uint256": {
+                                                        "$ref": "#/$defs/argumentValue"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                },
+                                "functionName": {
+                                    "description": "Name displayed on the device to allow the user to identify the function called.",
+                                    "type": "string"
+                                },
+                                "functionType": {
+                                    "enum": [
+                                        "stake",
+                                        "unstake",
+                                        "claim_stake",
+                                        "move_stake",
+                                        "swap",
+                                        "wrap",
+                                        "unwrap",
+                                        "borrow",
+                                        "repay_loan",
+                                        "lend",
+                                        "withdraw",
+                                        "delegate",
+                                        "stake_reward",
+                                        "claim_reward",
+                                        "configure",
+                                        "buy",
+                                        "approve",
+                                        "transfer_erc721",
+                                        "transfer_erc1155",
+                                        "approve_erc721",
+                                        "approve_erc1155",
+                                        "mint_erc721"
+                                    ]
+                                },
+                                "options": {
+                                    "description": "TBD",
+                                    "type": "object"
+                                },
+                                "screen": {
+                                    "description": "Optional description (per selector) of the screen displayed on PSD, overriding the default screen",
+                                    "items": {
+                                        "properties": {
+                                            "label": {
+                                                "description": "Label displayed on the device to allow the user to identify the argument.",
+                                                "type": "string"
+                                            },
+                                            "name": {
+                                                "description": "Name of the arguments, should match one existing arg from arguments.",
+                                                "type": "string"
+                                            },
+                                            "static": {
+                                                "description": "The screen entry should be defined as a static entry",
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                },
+                                "selector": {
+                                    "description": "Unique identifier of the function in the contract.",
+                                    "pattern": "^0x[a-f0-9]{8}$",
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "functionType",
+                                "functionName",
+                                "options",
+                                "selector",
+                                "arguments"
+                            ],
+                            "type": "object"
+                        },
+                        "type": "array"
+                    }
+                },
+                "type": "object"
+            },
+            "required": [
+                "name",
+                "address",
+                "parsers"
+            ],
+            "type": "array"
+        },
+        "external_requirement": {
+            "pattern": "^[a-z_]+$",
+            "type": "string"
+        },
+        "id": {
+            "pattern": "^[a-z_]+$",
+            "type": "string"
+        },
+        "name": {
+            "pattern": "^[a-zA-Z0-9_ ]+$",
+            "type": "string"
+        }
+    },
+    "required": [
+        "blockchainName",
+        "chainId",
+        "contracts",
+        "id",
+        "name"
+    ],
+    "type": "object"
+}
